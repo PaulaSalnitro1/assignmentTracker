@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Subject extends Model
 {
     use HasFactory;
+
+    public function assignments()
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    //Enable Mass Assignment
+    protected $fillable = ['name', 'slug', 'description'];
 }
